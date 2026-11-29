@@ -4,9 +4,10 @@
 ## 公式ページ
 [ツールを開く](https://post-tools.github.io/dice-aggregator/)
 ## バージョン
-Version 1.0.0
+Version 1.1.1
 ## 更新履歴  
 26/11/19：GitHub Pagesで公開開始  
-26/11/26　画面表記が真っ白になっているのを修正
+26/11/26　画面表記が真っ白になっているのを修正  
+26/11/29　プリセット管理を一元化、ダイス取り込み判定画面が真っ白になっているのを修正
 ## 開発・動作テスト環境
 Windows11PC、Codex、Google Chromeブラウザ

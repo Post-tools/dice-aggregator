@@ -594,8 +594,16 @@ var E=`/app/applet/src/components/Header.tsx`,qe=({activeMode:e,setActiveMode:t,
  const raceLines=[];
  let inTieBlock=false;
  for(const rawLine of String(text??'').split(/\r?\n/)){
+  // 同着判定の見出しが「合計: 20 【同着判定】（1d5）」のように
+  // 通常ログと同じ行に続く場合も、見出しより前の通常ログだけを残す。
+  const markerIndex=rawLine.indexOf('【同着判定】');
   const line=rawLine.trim();
-  if(/^【同着判定】/.test(line)){inTieBlock=true;continue;}
+  if(markerIndex>=0){
+   const prefix=rawLine.slice(0,markerIndex).trimEnd();
+   if(!inTieBlock&&prefix)raceLines.push(prefix);
+   inTieBlock=true;
+   continue;
+  }
   if(inTieBlock&&/^【/.test(line))inTieBlock=false;
   if(!inTieBlock)raceLines.push(rawLine);
  }
@@ -607,7 +615,8 @@ function parseTieBreakerRolls(text,rankings=[]){
  let inTieBlock=false;
  for(const rawLine of String(text??'').split(/\r?\n/)){
   const line=rawLine.trim();
-  if(/^【同着判定】/.test(line)){inTieBlock=true;continue;}
+  // 見出しが行途中にある場合も、その行から同着判定ブロックを開始する。
+  if(line.includes('【同着判定】')){inTieBlock=true;continue;}
   if(inTieBlock&&/^【/.test(line))inTieBlock=false;
   if(!inTieBlock||!line)continue;
   const match=line.match(/^(.+?)\s*(?:🎲\s*)+dice\s*1d5\s*=\s*(\d+)\s*$/i);

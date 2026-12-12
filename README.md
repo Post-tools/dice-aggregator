@@ -4,7 +4,7 @@
 ## 公式ページ
 [ツールを開く](https://post-tools.github.io/dice-aggregator/)
 ## バージョン
-Version 1.4.1
+Version 1.4.2
 ## 更新履歴  
 26/11/19　GitHub Pagesで公開開始  
 26/11/26　画面表記が真っ白になっているのを修正  

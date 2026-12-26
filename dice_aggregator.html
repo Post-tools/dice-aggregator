@@ -2101,7 +2101,7 @@ const places=[
 [`前の区間までの合計を名前の横に添える`,`2区間目以降で、②で前の区間までを集計済みのときに出るチェックです。オンにして「この区間の投稿テンプレートをコピー」を押すと、「ウマ娘A（前区間まで 22pt） dice3d10=」のように出ます。`],
 [`全員に一括で設定`,`この区間の全員を、まとめて設定する枠です。「プリセット:」は 1d10〜4d10 や保存したダイスのプリセットをボタン1つで当てはめます（「プリセット管理」で作れます）。「自分で指定:」は個数・面数・補正を決めて「ダイスを全員に反映」。「脚質:」は入れた脚質を「脚質を全員に反映」で全員に付けます（「なし」で外す）。`],
 [`参加者一覧`,`名前は直接書き換えられます。「詳細 ▼」でその人だけの脚質・個別プリセット・ダイスを変え、「↑」「↓」で並べ替え、ゴミ箱でレースから外します。「⋯」では、その人を名簿へ登録したり、名簿とのつながりを外したりできます。脚質は表示だけで、ダイスとは連動しません。`],
-[`名簿から選んで追加／手入力で追加`,`参加者を追加するボタンで、参加者一覧のすぐ上に2つ並んでいます。「手入力で追加」は名簿に登録せずにその場で追加します（いちばん下に足された欄に名前を入れます）。「名簿から選んで追加」は、「名簿から選ぶ」の画面を開き、共通名簿の名前の一覧から、開いている区間に出る人を選びます。名前を選んで下の「○名を追加」を押します。出走中の人を選ぶと、その区間から外せます。「全区間」のときは、全区間からまとめて外せます（一部の区間だけに出ている人は、2回選ぶと外す印になります）。画面を閉じずに、上のボタンで次の区間や「全区間」に切り替えて続けて選べます（名簿が空のときは、画面の上の「＋ 名簿へ登録する」から登録します）。`],
+[`名簿から選んで追加／手入力で追加`,`参加者を追加するボタンで、参加者一覧のすぐ上に2つ並んでいます。「手入力で追加」は名簿に登録せずにその場で追加します（いちばん下に足された欄に名前を入れます）。「名簿から選んで追加」は、「名簿から選ぶ」の画面を開き、共通名簿の名前の一覧から、開いている区間に出る人を選びます。名前を選んで下の「○名を追加」を押します。出走中の人を選ぶと、その区間から外せます。「出走中の全員を外す」を押すと、全員にまとめて外す印が付き、下の「○名を外す」で決まります。「全区間」のときは、全区間からまとめて外せます（一部の区間だけに出ている人は、2回選ぶと外す印になります）。画面を閉じずに、上のボタンで次の区間や「全区間」に切り替えて続けて選べます（名簿が空のときは、画面の上の「＋ 名簿へ登録する」から登録します）。`],
 [`モブキャラクター（この区間）`,`いちばん下の折りたたみ欄です。「登場させる」をオンにすると、「名も無きウマ娘A」などのモブを、人数・ダイスを決めて加えられます。`]
 ]},
 {id:`result`,title:`②結果の集計（上から順に）`,items:[
@@ -3270,6 +3270,8 @@ function ParticipantQuickPicker({ isOpen, onClose, entries, characters, sections
   const removing = entries.filter(isDropped);
   const selectable = visibleEntries.filter(entry => !isMember(entry));
   const allPicked = selectable.length > 0 && selectable.every(entry => pickedIds.includes(entry.id));
+  const droppable = visibleEntries.filter(entry => joinedCount(entry) > 0);
+  const allDropped = droppable.length > 0 && droppable.every(isDropped);
   const toggleIn = (setter, id) => setter(current => toggleDirectorySelection(current, id));
 
   // 一部の区間だけに出ている人は、押すたびに「追加」「外す」「変えない」と切り替わる。
@@ -3292,6 +3294,13 @@ function ParticipantQuickPicker({ isOpen, onClose, entries, characters, sections
     setMessage('');
     setDroppedIds(current => current.filter(id => !ids.includes(id)));
     setPickedIds(current => allPicked ? current.filter(id => !ids.includes(id)) : [...new Set([...current, ...ids])]);
+  };
+  // 「出走中の全員を外す」: 見えている出走中の人に「外す」の印を付ける（反映は下のボタン）。もう一度押すと印を消す。
+  const toggleDropAll = () => {
+    const ids = droppable.map(entry => entry.id);
+    setMessage('');
+    setPickedIds(current => current.filter(id => !ids.includes(id)));
+    setDroppedIds(current => allDropped ? current.filter(id => !ids.includes(id)) : [...new Set([...current, ...ids])]);
   };
   const actionLabel = [adding.length && `${adding.length}名を追加`, removing.length && `${removing.length}名を外す`].filter(Boolean).join('・');
   const apply = () => {
@@ -3372,9 +3381,15 @@ function ParticipantQuickPicker({ isOpen, onClose, entries, characters, sections
                     uncategorized > 0 && (0, T.jsxDEV)('option', { value: DIRECTORY_CATEGORY_NONE, children: `未分類（${uncategorized}）` }, 'none', false, {}, this),
                   ],
                 }, 'category', true, {}, this),
-                (0, T.jsxDEV)('button', { type: 'button', disabled: selectable.length === 0, onClick: toggleAll, className: `${small} whitespace-nowrap disabled:opacity-40`, children: allPicked ? '全員を解除' : '全員を選択' }, 'all', false, {}, this),
               ],
             }, 'filters', true, {}, this),
+            (0, T.jsxDEV)('div', {
+              className: 'flex items-center gap-2',
+              children: [
+                (0, T.jsxDEV)('button', { type: 'button', disabled: selectable.length === 0, onClick: toggleAll, className: `${small} whitespace-nowrap disabled:opacity-40`, children: allPicked ? '全員を解除' : '全員を選択' }, 'all', false, {}, this),
+                droppable.length > 0 && (0, T.jsxDEV)('button', { type: 'button', 'data-testid': 'quick-pick-drop-all', 'aria-pressed': allDropped, onClick: toggleDropAll, className: `${small} whitespace-nowrap`, children: allDropped ? '外すのをやめる' : '出走中の全員を外す' }, 'drop-all', false, {}, this),
+              ],
+            }, 'bulk', true, {}, this),
           ],
         }, 'top', true, {}, this),
         (0, T.jsxDEV)('div', {
@@ -3387,7 +3402,7 @@ function ParticipantQuickPicker({ isOpen, onClose, entries, characters, sections
           children: [
             (0, T.jsxDEV)('p', {
               role: 'status', 'data-testid': 'quick-pick-status', className: `text-xs ${message ? 'text-emerald-300' : 'text-slate-300'}`,
-              children: message || (actionLabel ? `${targetLabel}：${summarizeSelectionNames([...adding, ...removing].map(entry => entry.name), 4)}` : allTarget ? '名前を選ぶと、全区間に追加します。出走中の人を選ぶと、全区間から外せます（一部の区間だけに出ている人は、2回選ぶと外せます）。' : '名前を選んで追加します。出走中の人を選ぶと、この区間から外せます。'),
+              children: message || (actionLabel ? `${targetLabel}：${summarizeSelectionNames([...adding, ...removing].map(entry => entry.name), 4)}${removing.length ? '（下のボタンを押すと外れ、ダイス設定と出目も消えます）' : ''}` : allTarget ? '名前を選ぶと、全区間に追加します。出走中の人を選ぶと、全区間から外せます（一部の区間だけに出ている人は、2回選ぶと外せます）。' : '名前を選んで追加します。出走中の人を選ぶと、この区間から外せます。'),
             }, 'status', false, {}, this),
             (0, T.jsxDEV)('div', {
               className: 'flex items-center gap-2',

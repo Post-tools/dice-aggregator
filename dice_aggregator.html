@@ -1927,7 +1927,7 @@ menuOpen&&(0,T.jsxDEV)(`div`,{className:`fixed inset-0`,"data-testid":`header-me
 (0,T.jsxDEV)(`div`,{className:`app-header-actions`,children:[
 config&&(0,T.jsxDEV)(`button`,{type:`button`,onClick:choose(n),title:managerTitle,className:`app-header-button app-header-wide bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700`,children:`参加者管理`},`manager`,!1,{},void 0),
 config&&(0,T.jsxDEV)(`button`,{type:`button`,onClick:choose(presetManager),title:presetTitle,className:`app-header-button app-header-wide bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700`,children:`プリセット管理`},`presets`,!1,{},void 0),
-(0,T.jsxDEV)(`button`,{type:`button`,"data-testid":`header-help-button`,"aria-label":`使い方`,title:`使い方を開きます`,onClick:choose(l),className:`app-header-help text-slate-200`,children:[(0,T.jsxDEV)(`span`,{"aria-hidden":!0,className:`app-header-help-mark bg-indigo-600 text-white`,children:`?`},`mark`,!1,{},void 0),(0,T.jsxDEV)(`span`,{className:`app-header-wide`,children:`使い方`},`label`,!1,{},void 0)]},`help`,!0,{},void 0),
+(0,T.jsxDEV)(`button`,{type:`button`,"data-testid":`header-help-button`,"aria-label":`使い方`,title:`使い方を開きます`,onClick:choose(l),className:`app-header-help text-slate-200`,children:[(0,T.jsxDEV)(`span`,{"aria-hidden":!0,className:`app-header-help-mark`,children:`?`},`mark`,!1,{},void 0),(0,T.jsxDEV)(`span`,{className:`app-header-wide`,children:`使い方`},`label`,!1,{},void 0)]},`help`,!0,{},void 0),
 (0,T.jsxDEV)(`button`,{type:`button`,"data-testid":`header-menu-button`,"aria-expanded":menuOpen,onClick:()=>setMenuOpen(!menuOpen),className:`app-header-button bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700`,children:`メニュー ☰`},`menu`,!1,{},void 0)
 ]},`actions`,!0,{},void 0),
 menuOpen&&(0,T.jsxDEV)(`div`,{"data-testid":`header-menu`,className:`app-menu bg-slate-900 border border-slate-700 rounded-xl shadow-2xl text-sm text-slate-200`,children:[
@@ -4816,8 +4816,8 @@ alert(`JSONを読み込みました。`)
 .app-header-actions{display:flex;gap:8px}
 .app-header-button{padding:6px 12px;border-radius:8px;font-size:13px;white-space:nowrap;cursor:pointer}
 .app-header-help{display:flex;align-items:center;justify-content:center;gap:6px;min-width:40px;min-height:44px;padding:0 4px;font-size:13px;white-space:nowrap;cursor:pointer}
-.app-header-help-mark{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;font-size:17px;font-weight:700;line-height:1}
-.app-header-help:hover .app-header-help-mark{background-color:var(--color-indigo-500)}
+.app-header-help-mark{display:grid;place-items:center;width:28px;height:28px;border:2px solid currentColor;border-radius:50%;font-size:17px;font-weight:700;line-height:1}
+.app-header-help:hover .app-header-help-mark{opacity:.75}
 @media (min-width:640px){.app-header-help{min-height:36px}}
 .app-header-wide{display:none}
 .app-menu{position:absolute;right:16px;top:calc(100% + 6px);width:300px;max-width:calc(100vw - 32px);max-height:calc(100vh - 120px);overflow-y:auto;padding:8px}

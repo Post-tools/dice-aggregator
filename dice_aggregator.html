@@ -2487,7 +2487,7 @@ const places=[
 [`📋 参加者表（ダイスなし）`,`ダイスを含まない、レース名と参加者だけの一覧（出走表）を作ってコピーします。レースが2つ以上あるときは「全てのレース」か「レース毎」を選べます。表は1レースに1つで、区間によって出走者が違うレースだけ、区間ごとの表になります。以前のヘッダーの「参加者表作成」はここに移りました。`],
 [`全員に一括で設定`,`この区間の全員を、まとめて設定する枠です。「プリセット:」は 1d10〜4d10 や保存したダイスのプリセットをボタン1つで当てはめます（「プリセット管理」で作れます）。「自分で指定:」は個数・面数・補正を決めて「ダイスを全員に反映」。「脚質:」は入れた脚質を「脚質を全員に反映」で全員に付けます（「なし」で外す）。`],
 [`参加者一覧`,`名前は直接書き換えられます。「詳細 ▼」でその人だけの脚質・個別プリセット・ダイスを変え、「↑」「↓」で並べ替え、ゴミ箱でレースから外します。「⋯」では、その人を名簿へ登録したり、名簿とのつながりを外したりできます。脚質は表示だけで、ダイスとは連動しません。`],
-[`名簿から選んで追加／手入力で追加`,`参加者を追加するボタンで、参加者一覧のすぐ上に2つ並んでいます。「手入力で追加」は名簿に登録せずにその場で追加します（いちばん下に足された欄に名前を入れます）。「名簿から選んで追加」は、「名簿から選ぶ」の画面を開き、共通名簿の名前の一覧から、開いている区間に出る人を選びます（選べる区間は、開いているレースの中だけです）。名前を選んで下の「○名を追加」を押します。出走中の人を選ぶと、その区間から外せます。「出走中の全員を外す」を押すと、全員にまとめて外す印が付き、下の「○名を外す」で決まります。「全区間」のときは、全区間からまとめて外せます（一部の区間だけに出ている人は、2回選ぶと外す印になります）。画面を閉じずに、上のボタンで次の区間や「全区間」に切り替えて続けて選べます（名簿が空のときは、画面の上の「＋ 名簿へ登録する」から登録します）。`],
+[`名簿から選んで追加／手入力で追加`,`参加者を追加するボタンで、参加者一覧のすぐ上に2つ並んでいます。「手入力で追加」は名簿に登録せずにその場で追加します（いちばん下に足された欄に名前を入れます）。「名簿から選んで追加」は、「名簿から選ぶ」の画面を開き、共通名簿の名前の一覧から、開いている区間に出る人を選びます（選べる区間は、開いているレースの中だけです）。名前を選んで下の「○名を追加」を押します。出走中の人を選ぶと、その区間から外せます。「出走中の全員を外す」を押すと、全員にまとめて外す印が付き、下の「○名を外す」で決まります。「全区間」のときは、全区間からまとめて外せます（一部の区間だけに出ている人は、2回選ぶと外す印になります）。画面を閉じずに、上のボタンで次の区間や「全区間」に切り替えて続けて選べます。画面の外側を選択しても閉じます（名前を選んだ途中のときは、選んだ内容が消えないように閉じません）。（名簿が空のときは、画面の上の「＋ 名簿へ登録する」から登録します）。`],
 [`モブキャラクター（この区間）`,`いちばん下の折りたたみ欄です。「登場させる」をオンにすると、「名も無きウマ娘A」などのモブを、人数・ダイスを決めて加えられます。欄の下の「モブのプリセット」では、名前を付けて「今の設定を保存」を押すと、人数・基本名称・ダイス・固定値を保存できます（20個まで）。保存した名前を選ぶと、「この区間に入れる」「このレースの全区間に入れる」「削除」ができます。入れると「登場させる」もオンになります。`]
 ]},
 {id:`result`,title:`②結果の集計（上から順に）`,items:[
@@ -3915,6 +3915,7 @@ function NumberField({ value, min, max, limit = true, emptyValue, onValue, ...re
 // 追加先は最初、開いている区間だけ。画面を閉じずに、上のボタンで次の区間へ切り替えて続けて選べる。
 // 名前を選んだだけではまだ変わらず、下のボタンを押したときに onApply(区間IDの一覧, 追加する名簿の人, 外す名簿のID) で反映する。
 const QUICK_PICK_ALL = '__all_sections__';
+const QUICK_PICK_KEEP_OPEN = '選んだ名前がまだ反映されていないため、閉じませんでした。下の右のボタンで反映するか、「閉じる」で取り消せます。';
 
 function ParticipantQuickPicker({ isOpen, onClose, entries, characters, sections, activeSectionId, onSelectSection, onApply, onOpenDirectory, startWithAll = false }) {
   const [target, setTarget] = b.useState(activeSectionId);
@@ -3923,6 +3924,7 @@ function ParticipantQuickPicker({ isOpen, onClose, entries, characters, sections
   const [searchText, setSearchText] = b.useState('');
   const [categoryFilter, setCategoryFilter] = b.useState(DIRECTORY_CATEGORY_ALL);
   const [message, setMessage] = b.useState('');
+  const pressedOutside = b.useRef(false);
 
   // 開くたびに、今の区間だけを追加先にして選び直す。区間が2つ以上の新しいレースを作った直後（startWithAll）は、全区間を追加先にする。
   b.useEffect(() => {
@@ -4007,6 +4009,17 @@ function ParticipantQuickPicker({ isOpen, onClose, entries, characters, sections
     setDroppedIds([]);
   };
 
+  // 画面の外側（暗いところ）を選ぶと閉じる。選んだ途中（まだ反映していない）なら、消えないように閉じずに知らせる。
+  // 検索の文字をなぞって外側で離したときに閉じないよう、押し始めも外側だったときだけ受け付ける。
+  const onOutsideMouseDown = event => { pressedOutside.current = event.target === event.currentTarget; };
+  const onOutsideClick = event => {
+    const startedOutside = pressedOutside.current;
+    pressedOutside.current = false;
+    if (!startedOutside || event.target !== event.currentTarget) return;
+    if (actionLabel) setMessage(QUICK_PICK_KEEP_OPEN);
+    else onClose();
+  };
+
   const targetButton = (id, label, count) => (0, T.jsxDEV)('button', {
     type: 'button',
     'aria-pressed': allTarget ? id === QUICK_PICK_ALL : targetSection && targetSection.id === id,
@@ -4041,6 +4054,8 @@ function ParticipantQuickPicker({ isOpen, onClose, entries, characters, sections
   return (0, T.jsxDEV)('div', {
     className: 'fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4',
     'data-testid': 'quick-picker',
+    onMouseDown: onOutsideMouseDown,
+    onClick: onOutsideClick,
     children: (0, T.jsxDEV)('div', {
       className: 'quick-pick-panel bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-2xl flex flex-col shadow-2xl',
       children: [
@@ -4097,7 +4112,7 @@ function ParticipantQuickPicker({ isOpen, onClose, entries, characters, sections
           className: 'p-4 border-t border-slate-800 space-y-2',
           children: [
             (0, T.jsxDEV)('p', {
-              role: 'status', 'data-testid': 'quick-pick-status', className: `text-xs ${message ? 'text-emerald-300' : 'text-slate-300'}`,
+              role: 'status', 'data-testid': 'quick-pick-status', className: `text-xs ${message === QUICK_PICK_KEEP_OPEN ? 'text-amber-300' : message ? 'text-emerald-300' : 'text-slate-300'}`,
               children: message || (actionLabel ? `${targetLabel}：${summarizeSelectionNames([...adding, ...removing].map(entry => entry.name), 4)}${removing.length ? '（下のボタンを押すと外れ、ダイス設定と出目も消えます）' : ''}` : allTarget ? '名前を選ぶと、全区間に追加します。出走中の人を選ぶと、全区間から外せます（一部の区間だけに出ている人は、2回選ぶと外せます）。' : '名前を選んで追加します。出走中の人を選ぶと、この区間から外せます。'),
             }, 'status', false, {}, this),
             (0, T.jsxDEV)('div', {

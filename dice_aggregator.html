@@ -2741,7 +2741,7 @@ const places=[
 {id:`setup`,title:`①ダイス設定（上から順に）`,items:[
 [`キャラ名簿（基本設定）`,`参加者を選ぶための名簿です（以前の「共通名簿」）。キャラごとの、いつものダイスと固定値も覚えておけます。「開く」（まだ誰もいないときは「＋ 登録する」）で、登録・編集の画面が開きます。登録した人は、参加者一覧の上の「登録済みから選ぶ」でレースに入れられ、そのダイスと固定値が自動で入ります。出走申請などが手元に無いときも、ここから選んで参加者表を作れます。登録しなくても、手入力で追加できます。`],
 [`レースの一覧と区間`,`レースが2つ以上あると、レース名と区間の総数だけの一覧が出ます。レースを選択すると、その下でそのレースの区間・参加者・ダイスを設定できます。「＋ レースを追加」は、レース名（空欄でも可）と区間数（最初は1）を決めて、新しいレースを作ります。そこにある「（レース名）の設定をコピー」を選択すると、開いているレースの区間数・参加者・ダイス・補正・モブ設定を写した新しいレースができます（出目は写しません）。開いているレースの「－」「＋」で区間を減らす・増やす（「＋」は区間追加です。登録済みの人がいるときは、「前の区間と同じ顔ぶれ」か「登録済みから選び直す」かを選べます。脚質プリセットのダイスと固定値も入ります）、「1/2」「2/2」のボタンで区間を切り替えます。「⋯」を開くと、レースが2つ以上のときはレースの順番を変える「↑ 前へ」「↓ 後ろへ」と、「この区間を複製」「この区間を削除」「ほかの区間を削除」が出ます。レース名の横のゴミ箱は、確認のあと、開いているレースを丸ごと消します。最後の1つを消すとレースは0個になり、今回の参加者も空になります（キャラ名簿・プリセット・入力ログ・集計結果は残ります）。0個のときに、「＋ レースを追加」で何も変えずに「追加する」を選択すると、初めて開いたときと同じ、空欄3人のレースができます。「ほかの区間を削除」は、確認のあと、開いている区間だけを残して、ほかのレースも含めてすべて消します（入力ログ・集計結果は残ります）。区間は1レースにつき6個まで、レースは10個までです。レース名を変えると、そのレースの全区間の題名が変わり、（1/2）（2/2）の番号は自動で付きます。プリセットの「区間1、区間2」は、レースごとに数えます。レースが2つ以上のときは、名簿の脚質プリセットに合わせた区間の自動追加はしません。`],
-[`＋ 出走予定・申請から作る`,`シナリオマネージャーの「出走予定一覧」のコピーか、掲示板の出走申請（【出走者】【出走レース名】の形か、【氏名】【希望レース】の形。混ぜても大丈夫です）を貼り付けると、出走者が入ったレースをまとめて作れます。備考や希望ダイスなど、ほかの【〇〇】に書かれたことは、作る前の画面で見られます（ダイスには入らず、保存もされません）。「7月2週」と「7月第2週」、「ジュライC」と「ジュライカップ」のような書き方の違いは、同じレースにまとめてお知らせします。【時期】の無い申請は、同じレースのほかの申請から時期が1つに決まるときだけ補います。1人が何レースも続けて書いた申請で、時期がどのレースのものか決められないときは、空欄にしてお知らせします。時期とレース名が逆に書かれた申請には「時期とレース名を入れ替える」ボタンが出ます。選択すると、入れ替えて読み直します。シナリオマネージャーで区分の名称を変えているときは、「区分の名称：…」の行も一緒に貼り付けてください。「読み取る」を選択したあと、作るレースを選びます。名簿にいる人には基本設定のダイスと固定値が入り、名簿にいない人は、お知らせしたうえでそのレースだけに3D10で追加します。同じ名前のレースがあるときは、足りない人だけを追加し、今いる人や出目は変えません。取り消し済みの予定は除きます。レースは1区間で作るので、必要なら「＋」で増やしてください。`],
+[`＋ 出走予定・申請から作る`,`シナリオマネージャーの「出走予定一覧」のコピーか、掲示板の出走申請（【出走者】【出走レース名】の形か、【氏名】【希望レース】の形。混ぜても大丈夫です）を貼り付けると、出走者が入ったレースをまとめて作れます。備考や希望ダイスなど、ほかの【〇〇】に書かれたことは、作る前の画面で見られます（ダイスには入らず、保存もされません）。「7月2週」と「7月第2週」、「ジュライC」と「ジュライカップ」のような書き方の違いは、同じレースにまとめてお知らせします。【時期】の無い申請は、同じレースのほかの申請から時期が1つに決まるときだけ補います。1人が何レースも続けて書いた申請で、時期がどのレースのものか決められないときは、空欄にしてお知らせします。時期とレース名が逆に書かれた申請には「時期とレース名を入れ替える」ボタンが出ます。選択すると、入れ替えて読み直します。作る前の画面には出走者の名前も出るので、余計な人は選択して外せます。掲示板のログは丸ごとではなく、申請の書き込みだけを貼り付けるのが確実です。シナリオマネージャーで区分の名称を変えているときは、「区分の名称：…」の行も一緒に貼り付けてください。「読み取る」を選択したあと、作るレースを選びます。名簿にいる人には基本設定のダイスと固定値が入り、名簿にいない人は、お知らせしたうえでそのレースだけに3D10で追加します。同じ名前のレースがあるときは、足りない人だけを追加し、今いる人や出目は変えません。取り消し済みの予定は除きます。レースは1区間で作るので、必要なら「＋」で増やしてください。`],
 [`カスタマイズ`,`特殊な設定を変えたい時。見出しを選択すると開きます。`],
 [`カスタマイズ：参加時期`,`レースの時期（「3月後半」など）を入れると、「参加者表（ダイスなし）」の一番上に「【時期】3月後半」と1回だけ書きます。レースごとの設定です。「＋ 出走予定・申請から作る」で時期のある文章を貼り付けたときは、自動で入ります。時期の違うレースを一緒にコピーするときは、時期ごとにまとめます（時期の無いレースは、最後に「【時期】指定なし」でまとめます）。空欄なら、時期は書きません。レースのコピーとプリセットには、時期は残りません。`],
 [`カスタマイズ：海外レース`,`同じ時期に国内と海外のレースがあるとき、参加者表では国内のレースを先に並べます。「海外が先」を選ぶと逆になり、「手動」を選ぶと①の順番のままになります（全レース共通で、次に開いたときも覚えています）。「海外レースにする」はレースごとの印で、シナリオマネージャーの「出走予定一覧」のコピーからレースを作ると自動で付きます。掲示板の出走申請には区分が無いので、手で付けてください。「↑ 前へ」「↓ 後ろへ」でレースを動かすと、自動で「手動」に切り替わります。「最初からやり直す」を行うと「国内が先」に戻ります。時期を入れていないレースは並べ替えません。自動の並び順では、①のすでにあるレースの並びも変わりません。`],
@@ -4780,6 +4780,12 @@ function planRaceEntries(races, sections, characters, directory) {
   });
 }
 
+/** 確認画面で外した人（names）を、これから足す人から除く。今あるレースにもういる人は変えない。 */
+function withoutRunners(plan, names) {
+  const missing = plan.missing.filter(item => !names.includes(item.name));
+  return { ...plan, missing, runnerCount: plan.runnerCount - (plan.missing.length - missing.length), unlisted: missing.filter(item => !item.entry).map(item => item.name) };
+}
+
 /**
  * 選んだレースを作る・足りない人を足す。今いる人・ダイス設定・出目は変えない。
  * 貼り付けた文章の時期は、新しいレースと、時期がまだ無いレースにだけ入れる（入っている時期は書き換えない）。
@@ -5100,6 +5106,8 @@ function RaceEntryImportModal({ isOpen, onClose, sections, characters, directory
   const [parsed, setParsed] = b.useState(null);
   const [selected, setSelected] = b.useState([]);
   const [swapped, setSwapped] = b.useState([]);
+  // この画面で外した人。[{ race, name }]。入れ替えて読み直しても、同じレースなら外れたままにする。
+  const [removed, setRemoved] = b.useState([]);
   const [message, setMessage] = b.useState('');
   const pressedOutside = b.useRef(false);
 
@@ -5109,6 +5117,7 @@ function RaceEntryImportModal({ isOpen, onClose, sections, characters, directory
     setParsed(null);
     setSelected([]);
     setSwapped([]);
+    setRemoved([]);
     setMessage('');
   }, [isOpen]);
   b.useEffect(() => {
@@ -5121,7 +5130,9 @@ function RaceEntryImportModal({ isOpen, onClose, sections, characters, directory
   if (!isOpen) return null;
 
   const el = (type, props, key) => (0, T.jsxDEV)(type, props, key, Array.isArray(props.children), {}, this);
-  const plans = parsed ? planRaceEntries(parsed.races, sections, characters, directory) : [];
+  const removedNames = index => removed.filter(item => isSameRaceEntry(item.race, parsed.races[index])).map(item => item.name);
+  const allPlans = parsed ? planRaceEntries(parsed.races, sections, characters, directory) : [];
+  const plans = allPlans.map((plan, index) => withoutRunners(plan, removedNames(index)));
   const room = Math.max(0, MAX_RACES - (replaceFirstRace ? 0 : raceGroupsOfSections(sections).length));
   const chosen = plans.filter((plan, index) => selected.includes(index));
   const creating = chosen.filter(plan => !plan.exists).length;
@@ -5140,6 +5151,7 @@ function RaceEntryImportModal({ isOpen, onClose, sections, characters, directory
     const fresh = freshIndexes(result.races);
     setParsed(result);
     setSwapped([]);
+    setRemoved([]);
     setSelected(fresh.length <= room ? fresh : []);
     setMessage('');
   };
@@ -5183,19 +5195,44 @@ function RaceEntryImportModal({ isOpen, onClose, sections, characters, directory
     else onClose();
   };
 
+  // 出走者を1人だけ外す・戻す。全員を外したレースは作らないので、選択も外す（1人戻すと、入るときは選び直す）。
+  const toggleRunner = (index, name) => {
+    setMessage('');
+    const race = parsed.races[index], left = plans[index].missing;
+    if (removedNames(index).includes(name)) {
+      setRemoved(removed.filter(item => !(item.name === name && isSameRaceEntry(item.race, race))));
+      if (!left.length) toggle(index);
+    } else {
+      setRemoved([...removed, { race, name }]);
+      if (left.length === 1) setSelected(selected.filter(item => item !== index));
+    }
+  };
+  const runnerButtons = index => {
+    const gone = removedNames(index);
+    return el('div', { className: 'px-3 pb-2', children: [
+      el('p', { className: 'text-xs text-slate-400 mb-1', children: `${plans[index].exists ? '追加する人' : '出走者'}（選択すると外せます。もう一度で戻ります）` }, 'title'),
+      el('div', { className: 'flex flex-wrap gap-2', children: allPlans[index].missing.map(({ name }) => el('button', {
+        type: 'button', 'data-testid': 'race-entry-runner', 'aria-pressed': !gone.includes(name), onClick: () => toggleRunner(index, name),
+        className: `quick-pick-action quick-pick-label px-3 rounded-lg border text-left cursor-pointer ${gone.includes(name) ? 'border-slate-700 bg-slate-950 text-slate-400' : 'border-slate-700 bg-slate-800 text-slate-100'}`,
+        children: gone.includes(name) ? `外した：${name}` : name,
+      }, name)) }, 'names'),
+    ] }, 'runners');
+  };
   const raceRow = (plan, index) => {
     const picked = selected.includes(index);
-    const complete = plan.exists && plan.missing.length === 0;
+    const complete = plan.exists && allPlans[index].missing.length === 0;
+    const nobody = !complete && plan.missing.length === 0;
     const notes = [
       plan.sameAs && `貼り付けた「${plan.sameAs}」を、今ある「${plan.name}」と同じレースとみなしました`,
       plan.merged.length > 0 && `書き方の違う${plan.merged.map(value => `「${value}」`).join('')}も、このレースにまとめました`,
-      complete ? '同じ名前のレースがあり、全員入っています' : plan.exists && `同じ名前のレースがあります。選ぶと、足りない${plan.missing.length}名だけ追加します`,
+      complete ? '同じ名前のレースがあり、全員入っています' : !nobody && plan.exists && `同じ名前のレースがあります。選ぶと、足りない${plan.missing.length}名だけ追加します`,
+      nobody && '全員を外したので、このレースには何もしません',
       !complete && plan.currentPeriod && plan.period && entryPeriodKey(plan.currentPeriod) !== entryPeriodKey(plan.period) && `時期が違います（今のレースは「${plan.currentPeriod}」）。同じレースか確かめてください`,
       plan.sameNameNote && '時期の付いていない同じ名前のレースがあります。選ぶと、別のレースとして作ります',
     ].filter(Boolean);
-    return el('button', {
-      type: 'button', 'data-testid': 'race-entry-row', 'aria-pressed': picked, disabled: complete, onClick: () => toggle(index),
-      className: `w-full px-3 py-2 rounded-lg border text-left cursor-pointer disabled:opacity-40 ${picked ? 'border-indigo-400 bg-indigo-500/20' : 'border-slate-700 bg-slate-950'}`,
+    const row = el('button', {
+      type: 'button', 'data-testid': 'race-entry-row', 'aria-pressed': picked, disabled: complete || nobody, onClick: () => toggle(index),
+      className: 'w-full px-3 py-2 text-left cursor-pointer disabled:opacity-40',
       children: [
         el('span', { className: 'flex items-center justify-between gap-3', children: [
           el('span', { className: 'min-w-0 text-sm font-semibold text-slate-100', children: `${picked ? '✓ ' : ''}${plan.name}` }, 'name'),
@@ -5209,6 +5246,10 @@ function RaceEntryImportModal({ isOpen, onClose, sections, characters, directory
           ...plan.memos.map((memo, order) => el('span', { className: 'block mt-1', children: `${memo.name}：【${memo.label}】${memo.text.length > 200 ? `${memo.text.slice(0, 200)}…（続きは申請を見てください）` : memo.text}` }, `memo-${order}`)),
         ] }, 'memos'),
       ],
+    }, 'row');
+    return el('div', {
+      className: `rounded-lg border ${picked ? 'border-indigo-400 bg-indigo-500/20' : 'border-slate-700 bg-slate-950'}`,
+      children: [row, !complete && runnerButtons(index)],
     }, `race-${index}`);
   };
 
